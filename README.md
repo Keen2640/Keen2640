@@ -19,7 +19,7 @@ I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 
 Software that decides when electric cars should charge on the Texas power grid, built on real public data (ERCOT prices, EIA demand, NOAA satellites). It optimizes one car against real market prices, then shows what happens when a million cars follow the same signal and how to coordinate them.
 
-- Simulated 1 million EVs on real ERCOT nights: decentralized coordination (Gan-Topcu-Low proximal best response with an estimated price impact) cut peak EV load 43% (9.1 to 5.2 GW) versus every car chasing the cheapest hours, at the lowest cost and with every car fully charged
+- Simulated 1 million EVs on all 364 nights of 2025 with real grid demand and prices: decentralized coordination (Gan-Topcu-Low proximal best response with an estimated price impact) cut peak EV load 45% (8.9 to 4.9 GW) and the worst 15-minute ramp 58% versus every car chasing the cheapest hours, was 6% cheaper, beat it on every night, and fully charged every car
 - Backtested a charging optimizer on a full year of 15-minute prices, trained on 2024 and tested once on 2025: day-ahead-informed scheduling was 8.5% cheaper than fixed off-peak charging, and gradient-boosted ML added little over the market's own forecast (negative results documented)
 - Tesla Fleet API integration (app approved by Tesla): OAuth, cryptographically signed charging-only commands, dry-run mode and a monthly request budget
 - A from-scratch CCSDS satellite decoder (Reed-Solomon over GF(2^8)) and AWS Ground Station pass planner; 77 tests and CI on every commit
