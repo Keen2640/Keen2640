@@ -15,6 +15,19 @@ I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 
 ## Featured projects
 
+### [ember-gs: Grid-Aware EV Charging & Fleet Coordination](https://github.com/Keen2640/ember-gs)
+
+Software that decides when electric cars should charge on the Texas power grid, built on real public data (ERCOT prices, EIA demand, NOAA satellites). It optimizes one car against real market prices, then shows what happens when a million cars follow the same signal and how to coordinate them.
+
+- Simulated 1 million EVs on real ERCOT nights: decentralized coordination (Gan-Topcu-Low proximal best response with an estimated price impact) cut peak EV load 43% (9.1 to 5.2 GW) versus every car chasing the cheapest hours, at the lowest cost and with every car fully charged
+- Backtested a charging optimizer on a full year of 15-minute prices, trained on 2024 and tested once on 2025: day-ahead-informed scheduling was 8.5% cheaper than fixed off-peak charging, and gradient-boosted ML added little over the market's own forecast (negative results documented)
+- Tesla Fleet API integration (app approved by Tesla): OAuth, cryptographically signed charging-only commands, dry-run mode and a monthly request budget
+- A from-scratch CCSDS satellite decoder (Reed-Solomon over GF(2^8)) and AWS Ground Station pass planner; 77 tests and CI on every commit
+
+<a href="https://github.com/Keen2640/ember-gs"><img alt="EV fleet load over one night for four charging strategies: shared timer and independent price-chasing spike to about 9 GW, coordinated stays near 5 GW" src="assets/ember-fleet-night.svg" width="100%"></a>
+
+**Stack:** Python, NumPy, scikit-learn, PostgreSQL/PostGIS, AWS CloudFormation, Tesla Fleet API
+
 ### [Surplus: Pension LDI & Funded-Status Risk Engine](https://github.com/Keen2640/surplus)
 
 A liability-driven investing engine for a corporate pension plan, built on real data (the U.S. Treasury yield curve and SSA mortality tables). It values the plan's liabilities, measures their interest-rate risk, builds a hedge out of Treasury bonds and swaps, and stress-tests investment strategies across 10,000 simulated interest-rate paths.
@@ -55,5 +68,5 @@ A sound classifier that runs entirely on the device, with no network connection.
 ## Skills
 
 **Languages:** Python, SQL, C/C++, Java, JavaScript/TypeScript  
-**Focus:** edge AI and TinyML, DSP, quantitative risk modeling, ML serving, LLM agents  
-**Tools:** NumPy, SciPy, PyTorch, scikit-learn, XGBoost, FastAPI, Docker, PostgreSQL, Git, GitHub Actions
+**Focus:** edge AI and TinyML, DSP, quantitative risk modeling, energy-market optimization, ML serving, LLM agents  
+**Tools:** NumPy, SciPy, PyTorch, scikit-learn, XGBoost, FastAPI, Docker, PostgreSQL/PostGIS, AWS, Git, GitHub Actions
