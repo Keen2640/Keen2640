@@ -1,6 +1,6 @@
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img alt="Aniketh Sriramoju. Edge AI and embedded systems. Animated 3D spectrogram." src="assets/header-light.svg" width="100%">
+    <img alt="Aniketh Sriramoju. Computer vision, edge AI and ML systems. Animated 3D spectrogram." src="assets/header-light.svg" width="100%">
   </picture>
 
 [Email](mailto:anikethsriramoju@gmail.com) &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) &nbsp;/&nbsp; [GitHub](https://github.com/Keen2640?tab=repositories)
@@ -9,11 +9,24 @@
 
 ## About
 
-I like software that has to be right about something real: a physical signal that has to be classified on a chip with almost no power or memory, or a risk number that has to hold up when interest rates move. I'm a Computer Science student at UT Dallas (graduating May 2028).
+I like software that has to be right about something real: a basketball that has to be found in every frame of a phone video, a sound that has to be classified on a chip with almost no memory, or a risk number that has to hold up when interest rates move. I'm a Computer Science student at UT Dallas (graduating May 2028), looking for software and ML internships for Summer 2027.
 
 I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 
 ## Featured projects
+
+### [NextRun: AI Stat Tracking for Pickup Basketball](https://github.com/aisutd/nextrun)
+
+A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I lead the computer-vision side as project mentor at AIS.
+
+- Trained and evaluated 3 detection models in PyTorch and OpenCV: players (94.2%), ball (89.6%) and court (96.8%) mAP@0.5, running at 42–60 FPS
+- Served all 3 through a FastAPI inference backend to a React Native app with player profiles, leaderboards and challenges
+- Fixed players splitting into duplicate tracks by checking short-gap joins with a person re-identification model (OSNet), so each player shows up once in the stats
+- Added live on-phone detection with ball tracking and live basket counting
+
+<a href="https://github.com/aisutd/nextrun"><img alt="NextRun live detection: players tracked with stable IDs, the ball ringed in yellow, the hoop in orange, baskets counted" src="https://raw.githubusercontent.com/aisutd/nextrun/main/docs/images/live-detection.jpg" width="100%"></a>
+
+**Stack:** Python, PyTorch, YOLO, OpenCV, FastAPI, React Native, TypeScript
 
 ### [ember-gs: Grid-Aware EV Charging & Fleet Coordination](https://github.com/Keen2640/ember-gs)
 
@@ -68,5 +81,5 @@ A sound classifier that runs entirely on the device, with no network connection.
 ## Skills
 
 **Languages:** Python, SQL, C/C++, Java, JavaScript/TypeScript  
-**Focus:** edge AI and TinyML, DSP, quantitative risk modeling, energy-market optimization, ML serving, LLM agents  
-**Tools:** NumPy, SciPy, PyTorch, scikit-learn, XGBoost, FastAPI, Docker, PostgreSQL/PostGIS, AWS, Git, GitHub Actions
+**Focus:** computer vision and object tracking, edge AI and TinyML, DSP, quantitative risk modeling, energy-market optimization, ML serving, LLM agents  
+**Tools:** PyTorch, YOLO, OpenCV, NumPy, SciPy, scikit-learn, XGBoost, FastAPI, Docker, PostgreSQL/PostGIS, AWS, Git, GitHub Actions

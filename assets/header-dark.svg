@@ -24,8 +24,8 @@
 <rect width="440" height="340" rx="12" fill="#0e1424"/>
 <text class="serif" x="40" y="118" font-size="52" font-weight="700" fill="#e8ecf5" letter-spacing="-1">Aniketh</text>
 <text class="serif" x="40" y="174" font-size="52" font-weight="700" fill="#e8ecf5" letter-spacing="-1">Sriramoju</text>
-<text x="42" y="214" font-size="17" fill="#94a0b8">I build software that listens:</text>
-<text x="42" y="238" font-size="17" fill="#94a0b8">Edge AI and embedded systems.</text>
-<text x="42" y="288" font-size="15" fill="#e8ecf5">Looking for software engineering</text>
+<text x="42" y="214" font-size="17" fill="#94a0b8">I build software that sees and listens:</text>
+<text x="42" y="238" font-size="17" fill="#94a0b8">computer vision and edge AI.</text>
+<text x="42" y="288" font-size="15" fill="#e8ecf5">Looking for software and ML</text>
 <text x="42" y="309" font-size="15" fill="#e8ecf5">internships, Summer 2027.</text>
 </svg>
