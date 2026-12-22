@@ -24,9 +24,9 @@ A phone app that films a pickup game and keeps the box score: it finds every pla
 - Fixed players splitting into duplicate tracks by checking short-gap joins with a person re-identification model (OSNet): on SportsMOT basketball, 150 real players went from 2,045 track IDs to 434
 - Added live on-phone detection with ball tracking and live basket counting
 
-<a href="https://github.com/aisutd/nextrun"><img alt="NextRun running on a pickup game: a live scoreboard with points, rebounds and assists per team, every player tracked with an ID and a team-colored ring, the ball highlighted, and positions mapped onto a court minimap" src="assets/nextrun-live.webp" width="100%"></a>
+<a href="https://github.com/aisutd/nextrun"><img alt="NextRun running on an outdoor pickup game: court lines mapped onto the floor, every player tracked with an ID and a team-colored ring, the ball and its flight highlighted, a live scoreboard and a court minimap" src="assets/nextrun-live.webp" width="100%"></a>
 
-<sub>Real NextRun output on a stock video clip (Pexels): player, ball and court models, tracking, team assignment and the live box score.</sub>
+<sub>Real NextRun output on a pickup game: player, ball and court models, tracking with team assignment, the ball's flight, a court minimap and the live box score.</sub>
 
 **Stack:** Python, PyTorch, YOLO26, OpenCV, BoT-SORT, FastAPI, React Native, TypeScript &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/nextrun/)
 
