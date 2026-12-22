@@ -3,7 +3,7 @@
     <img alt="Aniketh Sriramoju. Computer vision, edge AI and ML systems. Animated 3D spectrogram." src="assets/header-light.svg" width="100%">
   </picture>
 
-[Email](mailto:anikethsriramoju@gmail.com) &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) &nbsp;/&nbsp; [GitHub](https://github.com/Keen2640?tab=repositories)
+**[Website: playable demos of my projects](https://keen2640.github.io)** &nbsp;/&nbsp; [Email](mailto:anikethsriramoju@gmail.com) &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) &nbsp;/&nbsp; [GitHub](https://github.com/Keen2640?tab=repositories)
 
 <sub>The banner above is a spectrogram (sound over time and frequency) drawn as a 3D terrain. It is the kind of signal my classifier works on.</sub>
 
@@ -17,16 +17,18 @@ I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 
 ### [NextRun: AI Stat Tracking for Pickup Basketball](https://github.com/aisutd/nextrun)
 
-A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I lead the computer-vision side as project mentor at AIS.
+A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I'm the computer-vision project mentor for it at AIS. Every number below comes from a recorded evaluation on held-out test data in the repo (`backend/eval`).
 
-- Trained and evaluated 3 detection models in PyTorch and OpenCV: players (94.2%), ball (89.6%) and court (96.8%) mAP@0.5, running at 42–60 FPS
+- End to end on 543 labelled NBA clips: catches 95% of shots with zero false shots, and gets the points exactly right on 79% of clips
+- Trained the ball + rim detector (YOLO26): the missed-ball rate fell from 51% to 7% across 8 test sets (1,035 images) compared with the original model
+- Trained a 24-keypoint court model that maps every position onto the real floor with a 0.3 ft median error on 159 real game frames
 - Served all 3 through a FastAPI inference backend to a React Native app with player profiles, leaderboards and challenges
-- Fixed players splitting into duplicate tracks by checking short-gap joins with a person re-identification model (OSNet), so each player shows up once in the stats
+- Fixed players splitting into duplicate tracks by checking short-gap joins with a person re-identification model (OSNet): on SportsMOT basketball, 150 real players went from 2,045 track IDs to 434
 - Added live on-phone detection with ball tracking and live basket counting
 
 <a href="https://github.com/aisutd/nextrun"><img alt="NextRun live detection: players tracked with stable IDs, the ball ringed in yellow, the hoop in orange, baskets counted" src="https://raw.githubusercontent.com/aisutd/nextrun/main/docs/images/live-detection.jpg" width="100%"></a>
 
-**Stack:** Python, PyTorch, YOLO, OpenCV, FastAPI, React Native, TypeScript
+**Stack:** Python, PyTorch, YOLO26, OpenCV, BoT-SORT, FastAPI, React Native, TypeScript &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/nextrun/)
 
 ### [ember-gs: Grid-Aware EV Charging & Fleet Coordination](https://github.com/Keen2640/ember-gs)
 
@@ -40,7 +42,7 @@ Software that decides when electric cars should charge on the Texas power grid, 
 
 <a href="https://github.com/Keen2640/ember-gs"><img alt="EV fleet load over one night for four charging strategies: shared timer and independent price-chasing spike to about 9 GW, coordinated stays near 5 GW" src="assets/ember-fleet-night.svg" width="100%"></a>
 
-**Stack:** Python, NumPy, scikit-learn, PostgreSQL/PostGIS, AWS CloudFormation, Tesla Fleet API
+**Stack:** Python, NumPy, scikit-learn, PostgreSQL/PostGIS, AWS CloudFormation, Tesla Fleet API &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/ember-gs/) &nbsp;·&nbsp; [Play the grid night](https://keen2640.github.io/#work)
 
 ### [Surplus: Pension LDI & Funded-Status Risk Engine](https://github.com/Keen2640/surplus)
 
@@ -73,10 +75,9 @@ A sound classifier that runs entirely on the device, with no network connection.
 
 | Project | What it is |
 | --- | --- |
-| [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into validated, executable actions on a local machine (Python, Gemini) |
+| [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into schema-validated actions; risky tools wait for a y/N confirmation and nothing runs through eval (Python, Gemini). [Try the replay](https://keen2640.github.io/#work) |
 | [jobfit](https://github.com/Keen2640/jobfit) | Job-posting classifier and resume ranker: 87% accuracy on 41K postings, served from a Dockerized FastAPI API (Python, PostgreSQL, XGBoost) |
-| [algorithm-lab](https://github.com/Keen2640/algorithm-lab) | Algorithm implementations and experiments (JavaScript) |
-| [Fall 2025 Game Jam](https://github.com/Keen2640/fall-2025-game-jam-upload) | Game built for the Fall 2025 game jam |
+| [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
 | [Dallas Formula Racing: Onboarding](https://github.com/DallasFormulaRacing/Onboarding) | Software onboarding project for the university race team (Python) |
 
 ## Skills
