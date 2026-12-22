@@ -1,11 +1,9 @@
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img alt="Aniketh Sriramoju. Computer vision, edge AI and ML systems. Animated 3D spectrogram." src="assets/header-light.svg" width="100%">
+    <img alt="Aniketh Sriramoju. CS at UT Dallas, class of 2028. Computer vision, ML systems and full-stack software. Open to Summer 2027 SWE and ML internships." src="assets/header-light.svg" width="100%">
   </picture>
 
 **[Website: playable demos of my projects](https://keen2640.github.io)** &nbsp;/&nbsp; [Email](mailto:anikethsriramoju@gmail.com) &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) &nbsp;/&nbsp; [GitHub](https://github.com/Keen2640?tab=repositories)
-
-<sub>The banner above is a spectrogram (sound over time and frequency) drawn as a 3D terrain. It is the kind of signal my classifier works on.</sub>
 
 ## About
 
@@ -75,10 +73,10 @@ A sound classifier that runs entirely on the device, with no network connection.
 
 | Project | What it is |
 | --- | --- |
+| [llm-engine](https://github.com/Keen2640/llm-engine) | An LLM inference engine written from scratch in C++17, no ML frameworks: memory-mapped GGUF model loading with checks against corrupt files, a byte-level BPE tokenizer, and the Qwen2 transformer forward pass with a KV cache and greedy decoding, verified against an independent NumPy implementation. CI builds with GCC and Clang under AddressSanitizer and UBSan. In progress: SIMD kernels, quantization and benchmarks against llama.cpp |
 | [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into schema-validated actions; risky tools wait for a y/N confirmation and nothing runs through eval (Python, Gemini). [Try the replay](https://keen2640.github.io/#work) |
 | [jobfit](https://github.com/Keen2640/jobfit) | Job-posting classifier and resume ranker: 87% accuracy on 41K postings, served from a Dockerized FastAPI API (Python, PostgreSQL, XGBoost) |
 | [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
-| [Dallas Formula Racing: Onboarding](https://github.com/DallasFormulaRacing/Onboarding) | Software onboarding project for the university race team (Python) |
 
 ## Skills
 
