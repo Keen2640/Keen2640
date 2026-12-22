@@ -10,11 +10,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,san
 .lbl{font:600 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .hud{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
 .plus{font-weight:800;font-size:18px}
-.fade{animation:fade .8s ease both}
-.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.d1{animation-delay:.2s}.d2{animation-delay:.45s}.d3{animation-delay:.6s}.d4{animation-delay:.75s}
-@keyframes fade{from{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
 @keyframes ping{from{transform:scale(.5);opacity:.5}to{transform:scale(1.6);opacity:0}}
 .blink{animation:blink 1.4s steps(1) infinite}
