@@ -44,18 +44,18 @@ Software that decides when electric cars should charge on the Texas power grid, 
 
 **Stack:** Python, NumPy, scikit-learn, PostgreSQL/PostGIS, AWS CloudFormation, Tesla Fleet API &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/ember-gs/) &nbsp;·&nbsp; [Play the grid night](https://keen2640.github.io/#work)
 
-### [Surplus: Pension LDI & Funded-Status Risk Engine](https://github.com/Keen2640/surplus)
+### [splatcore: Differentiable 3D Gaussian Splatting from Scratch](https://github.com/Keen2640/splatcore)
 
-A liability-driven investing engine for a corporate pension plan, built on real data (the U.S. Treasury yield curve and SSA mortality tables). It values the plan's liabilities, measures their interest-rate risk, builds a hedge out of Treasury bonds and swaps, and stress-tests investment strategies across 10,000 simulated interest-rate paths.
+A 3D reconstruction engine written from scratch in C++20, with no autograd framework and no GPU libraries. It starts from 8,000 random Gaussians, fits them to 48 images of a scene, and then predicts both the image and the depth from camera angles it never trained on. **[Try the live demo](https://keen2640.github.io/splatcore/)**: replay training from noise to the scene, orbit it, and compare the prediction with the ground truth.
 
-- Values a 20,000-participant plan ($1.79B) with a Nelson-Siegel-Svensson curve fit to within 1.5bp of observed Treasury yields
-- Optimizes a STRIPS, bond and swap hedge to a 90% hedge ratio within 3.4% key-rate mismatch
-- Hull-White simulation, sampled exactly and checked against the curve: the 90% hedge cuts rate-driven surplus VaR by 93% vs. a traditional 60/40 portfolio
-- A Claude tool-calling analyst whose every number is audited against engine output, a FastAPI dashboard, and 20 tests against closed-form results
+- Hand-derived backward pass through alpha compositing, the 2D conic, the perspective Jacobian, the 3D covariance and the quaternion; every gradient matches central finite differences to about 3e-8 relative error
+- Tile-based rasterizer (16x16 tiles, depth-sorted, early termination) on a dynamic-scheduling thread pool: 14 ms per training step on 8 CPU threads, and 3.9x faster on 8 threads than on 1 for 100k Gaussians at 640x480
+- On 8 held-out cameras: 30.3 dB PSNR and 0.99% depth error (98.2% of pixels within 5%), with depth learned from color images alone. The ground truth is a procedural scene for now; a structure-from-motion front end for real photos and a Metal GPU port are next
+- WebGL2 viewer that uses the same projection math as the C++ rasterizer, deployed to GitHub Pages by CI
 
-<a href="https://github.com/Keen2640/surplus"><img alt="Surplus dashboard: Treasury curve, benefit cash flows, key-rate hedge, funded-ratio projection" src="https://raw.githubusercontent.com/Keen2640/surplus/main/docs/dashboard.png" width="100%"></a>
+<a href="https://keen2640.github.io/splatcore/"><img alt="splatcore viewer on a held-out camera: ground truth on the left, the model's prediction on the right, with the live PSNR and depth accuracy" src="https://raw.githubusercontent.com/Keen2640/splatcore/main/docs/heldout-compare.jpg" width="100%"></a>
 
-**Stack:** Python, NumPy, SciPy, FastAPI, Claude API, Chart.js
+**Stack:** C++20, WebGL2, GitHub Actions &nbsp;·&nbsp; [Live demo](https://keen2640.github.io/splatcore/)
 
 ### [Low-Power Edge AI Acoustic Classifier](https://github.com/Keen2640/Low-Power-Edge-AI-Acoustic-Classifier)
 
@@ -76,6 +76,7 @@ A sound classifier that runs entirely on the device, with no network connection.
 | Project | What it is |
 | --- | --- |
 | [llm-engine](https://github.com/Keen2640/llm-engine) | An LLM inference engine written from scratch in C++17, no ML frameworks: memory-mapped GGUF model loading with checks against corrupt files, a byte-level BPE tokenizer, and the Qwen2 transformer forward pass with a KV cache and greedy decoding, verified against an independent NumPy implementation. CI builds with GCC and Clang under AddressSanitizer and UBSan. In progress: SIMD kernels, quantization and benchmarks against llama.cpp |
+| [Surplus](https://github.com/Keen2640/surplus) | Liability-driven investing engine for a corporate pension plan on real Treasury and SSA data: a Nelson-Siegel-Svensson curve fit within 1.5bp, a STRIPS/bond/swap hedge at a 90% hedge ratio, and Hull-White stress tests over 10,000 rate paths (Python, SciPy, FastAPI) |
 | [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into schema-validated actions; risky tools wait for a y/N confirmation and nothing runs through eval (Python, Gemini). [Try the replay](https://keen2640.github.io/#work) |
 | [jobfit](https://github.com/Keen2640/jobfit) | Job-posting classifier and resume ranker: 87% accuracy on 41K postings, served from a Dockerized FastAPI API (Python, PostgreSQL, XGBoost) |
 | [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
