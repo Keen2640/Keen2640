@@ -18,10 +18,10 @@ I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I'm the computer-vision project mentor for it at AIS. Every number below comes from a recorded evaluation on held-out test data in the repo (`backend/eval`).
 
 - End to end on 543 labelled NBA clips: catches 95% of shots with zero false shots, and gets the points exactly right on 79% of clips
-- Trained the ball + rim detector (YOLO26): the missed-ball rate fell from 51% to 7% across 8 test sets (1,035 images) compared with the original model
-- Trained a 24-keypoint court model that maps every position onto the real floor with a 0.3 ft median error on 159 real game frames
-- Served all 3 through a FastAPI inference backend to a React Native app with player profiles, leaderboards and challenges
-- Fixed players splitting into duplicate tracks by checking short-gap joins with a person re-identification model (OSNet): on SportsMOT basketball, 150 real players went from 2,045 track IDs to 434
+- The team's retrained ball + rim detector (YOLO26) cut the missed-ball rate from 51% to 7% across 8 test sets (1,035 images) compared with the original model
+- The team's 24-keypoint court model maps every position onto the real floor with a 0.3 ft median error on 159 real game frames
+- Connected all 3 models to a React Native app through a FastAPI inference backend, with player profiles, leaderboards and challenges
+- Tracker tuning, court fusion and track stitching took 150 real players from 2,045 track IDs to 434 on SportsMOT basketball; I then added a person re-identification check (OSNet) on short-gap joins
 - Added live on-phone detection with ball tracking and live basket counting
 
 <a href="https://github.com/aisutd/nextrun"><img alt="NextRun running on an outdoor pickup game: court lines mapped onto the floor, every player tracked with an ID and a team-colored ring, the ball and its flight highlighted, a live scoreboard and a court minimap" src="assets/nextrun-game.webp" width="100%"></a>
