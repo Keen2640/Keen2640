@@ -79,7 +79,7 @@ A sound classifier that runs entirely on the device, with no network connection.
 | [Surplus](https://github.com/Keen2640/surplus) | Liability-driven investing engine for a corporate pension plan on real Treasury and SSA data: a Nelson-Siegel-Svensson curve fit within 1.5bp, a STRIPS/bond/swap hedge at a 90% hedge ratio, and Hull-White stress tests over 10,000 rate paths (Python, SciPy, FastAPI) |
 | [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into schema-validated actions; risky tools wait for a y/N confirmation and nothing runs through eval (Python, Gemini). [Try the replay](https://keen2640.github.io/#work) |
 | [jobfit](https://github.com/Keen2640/jobfit) | Job-posting classifier and resume ranker: 87% accuracy on 41K postings, served from a Dockerized FastAPI API (Python, PostgreSQL, XGBoost) |
-| [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
+| [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of splatcore, ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
 
 ## Skills
 
