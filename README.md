@@ -15,7 +15,7 @@ I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
 
 ### [NextRun: AI Stat Tracking for Pickup Basketball](https://github.com/aisutd/nextrun)
 
-A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I'm the computer-vision project mentor for it at AIS. Every number below comes from a recorded evaluation on held-out test data in the repo (`backend/eval`).
+A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I'm the computer vision lead for it at AIS. Every number below comes from a recorded evaluation on held-out test data in the repo (`backend/eval`).
 
 - End to end on 543 labelled NBA clips: catches 95% of shots with zero false shots, and gets the points exactly right on 79% of clips
 - The team's retrained ball + rim detector (YOLO26) cut the missed-ball rate from 51% to 7% across 8 test sets (1,035 images) compared with the original model
