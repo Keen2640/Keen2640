@@ -1,88 +1,62 @@
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img alt="Aniketh Sriramoju. CS at UT Dallas, class of 2028. Computer vision, ML systems and full-stack software. Open to Summer 2027 SWE and ML internships." src="assets/header-light.svg" width="100%">
-  </picture>
+I'm a computer science student at UT Dallas, graduating in May 2028. Most of what I build is computer vision or machine learning, along with the backend and app it needs before anyone can use it.
 
-**[Website: playable demos of my projects](https://keen2640.github.io)** &nbsp;/&nbsp; [Email](mailto:anikethsriramoju@gmail.com) &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) &nbsp;/&nbsp; [GitHub](https://github.com/Keen2640?tab=repositories)
+Right now I lead the computer vision team for [NextRun](https://github.com/aisutd/nextrun), a student project that turns video of pickup basketball into a box score. I'm also the lead developer at EPICS, where our app replaced a 50-person team's spreadsheets. I'm in Nebula Labs, AIS and Dallas Formula Racing too.
 
-## About
+I'm looking for a software or machine learning internship for summer 2027. [My website](https://keen2640.github.io) has longer write-ups, and here's [my resume (PDF)](https://keen2640.github.io/Aniketh_Sriramoju_Resume.pdf). You can reach me on [LinkedIn](https://www.linkedin.com/in/aniketh-sriramoju-75b46528b) or by [email](mailto:anikethsriramoju@gmail.com).
 
-I like software that has to be right about something real: a basketball that has to be found in every frame of a phone video, a sound that has to be classified on a chip with almost no memory, or a risk number that has to hold up when interest rates move. I'm a Computer Science student at UT Dallas (graduating May 2028), looking for software and ML internships for Summer 2027.
+## Projects
 
-I'm part of **Nebula Labs**, **AIS**, and **Dallas Formula Racing**.
+### [NextRun](https://github.com/aisutd/nextrun)
 
-## Featured projects
+<a href="https://keen2640.github.io/projects/nextrun/"><img src="assets/nextrun.jpg" width="100%" alt="NextRun running on an outdoor pickup game, with players, teams, the ball and the court lines labelled"></a>
 
-### [NextRun: AI Stat Tracking for Pickup Basketball](https://github.com/aisutd/nextrun)
+Film a pickup game on your phone and get shots, makes, threes, assists and rebounds for each player. Three YOLO26 models find the players, the ball and rim, and the court. I connected them to our React Native app through a FastAPI backend, then added a live mode that follows the ball and counts baskets.
 
-A phone app that films a pickup game and keeps the box score: it finds every player, follows the ball and counts every basket, live. I'm the computer vision lead for it at AIS. Every number below comes from a recorded evaluation on held-out test data in the repo (`backend/eval`).
+One problem was the same player showing up as several people after stepping behind someone. I added a check that compares what a player looks like before and after the gap, using a re-identification model called OSNet.
 
-- End to end on 543 labelled NBA clips: catches 95% of shots with zero false shots, and gets the points exactly right on 79% of clips
-- The team's retrained ball + rim detector (YOLO26) cut the missed-ball rate from 51% to 7% across 8 test sets (1,035 images) compared with the original model
-- The team's 24-keypoint court model maps every position onto the real floor with a 0.3 ft median error on 159 real game frames
-- Connected all 3 models to a React Native app through a FastAPI inference backend, with player profiles, leaderboards and challenges
-- Tracker tuning, court fusion and track stitching took 150 real players from 2,045 track IDs to 434 on SportsMOT basketball; I then added a person re-identification check (OSNet) on short-gap joins
-- Added live on-phone detection with ball tracking and live basket counting
+On 543 labelled NBA clips it catches 95% of shots and gets the points exactly right in 79% of clips. Assists are still weak: of the 153 clips that have one, it misses 108. [Video and all the results](https://keen2640.github.io/projects/nextrun/)
 
-<a href="https://github.com/aisutd/nextrun"><img alt="NextRun running on an outdoor pickup game: court lines mapped onto the floor, every player tracked with an ID and a team-colored ring, the ball and its flight highlighted, a live scoreboard and a court minimap" src="assets/nextrun-game.webp" width="100%"></a>
+### [splatcore](https://github.com/Keen2640/splatcore)
 
-<sub>Real NextRun output on a pickup game: player, ball and court models, tracking with team assignment, the ball's flight, a court minimap and the live box score.</sub>
+<a href="https://keen2640.github.io/splatcore/"><img src="assets/splatcore.webp" width="340" align="right" alt="A rainbow-colored knot above a checkered disc, rebuilt in 3D by splatcore"></a>
 
-**Stack:** Python, PyTorch, YOLO26, OpenCV, BoT-SORT, FastAPI, React Native, TypeScript &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/nextrun/)
+A 3D Gaussian Splatting renderer and trainer in C++20, written without any autograd or GPU libraries. It starts from 8,000 random blobs, trains on 48 images, and ends with a 3D scene you can view from new angles. I derived the gradients by hand and checked them against finite differences.
 
-### [ember-gs: Grid-Aware EV Charging & Fleet Coordination](https://github.com/Keen2640/ember-gs)
+On 8 camera angles it never trained on, it scores 30.3 dB PSNR, and 98.2% of pixels are within 5% of the true depth. The scene is synthetic. Getting it to work from real photos comes next. [Try it in your browser](https://keen2640.github.io/splatcore/)
 
-Software that decides when electric cars should charge on the Texas power grid, built on real public data (ERCOT prices, EIA demand, NOAA satellites). It optimizes one car against real market prices, then shows what happens when a million cars follow the same signal and how to coordinate them.
+<br clear="both">
 
-- Simulated 1 million EVs on all 364 nights of 2025 with real grid demand and prices: decentralized coordination (Gan-Topcu-Low proximal best response with an estimated price impact) cut peak EV load 45% (8.9 to 4.9 GW) and the worst 15-minute ramp 58% versus every car chasing the cheapest hours, was 6% cheaper, beat it on every night, and fully charged every car
-- Replayed the summer 2023 Texas grid emergencies using net load (demand minus solar and wind): the model found the Sept 6, 2023 emergency on its own, in the 7-8 pm hour when ERCOT declared it; 1M EVs charging on plug-in would add 4.7 GW there, about twice the reserves ERCOT reported, versus 0.07 GW coordinated
-- Backtested a charging optimizer on a full year of 15-minute prices, trained on 2024 and tested once on 2025: day-ahead-informed scheduling was 8.5% cheaper than fixed off-peak charging, and gradient-boosted ML added little over the market's own forecast (negative results documented)
-- Tesla Fleet API integration (app approved by Tesla): OAuth, cryptographically signed charging-only commands, dry-run mode and a monthly request budget
-- A from-scratch CCSDS satellite decoder (Reed-Solomon over GF(2^8)) and AWS Ground Station pass planner; 77 tests and CI on every commit
+### [ember-gs](https://github.com/Keen2640/ember-gs)
 
-<a href="https://github.com/Keen2640/ember-gs"><img alt="EV fleet load over one night for four charging strategies: shared timer and independent price-chasing spike to about 9 GW, coordinated stays near 5 GW" src="assets/ember-fleet-night.svg" width="100%"></a>
+<a href="https://keen2640.github.io/projects/ember-gs/"><img src="assets/ember-gs-night.svg" width="340" align="right" alt="Charging load of a million simulated cars over one night. Every car on its own peaks at 9 GW, coordinated cars at about 5 GW."></a>
 
-**Stack:** Python, NumPy, scikit-learn, PostgreSQL/PostGIS, AWS CloudFormation, Tesla Fleet API &nbsp;·&nbsp; [Case study](https://keen2640.github.io/projects/ember-gs/) &nbsp;·&nbsp; [Play the grid night](https://keen2640.github.io/#work)
+Decides when to charge a Tesla using Texas electricity prices, in Python. Backtested on 364 nights of 2025, following the day-ahead prices cost 8.5% less than charging off-peak. I also trained my own price forecaster, and it only beat that by 0.2 points. It talks to a real Tesla through Tesla's API and can only send charging commands.
 
-### [splatcore: Differentiable 3D Gaussian Splatting from Scratch](https://github.com/Keen2640/splatcore)
+Then I tried it with a million simulated cars. When every car goes for the cheapest hours, they all pick the same ones and create a new peak. Having them coordinate cut the peak by 45% on average. [Write-up with charts](https://keen2640.github.io/projects/ember-gs/)
 
-A 3D reconstruction engine written from scratch in C++20, with no autograd framework and no GPU libraries. It starts from 8,000 random Gaussians, fits them to 48 images of a scene, and then predicts both the image and the depth from camera angles it never trained on. **[Try the live demo](https://keen2640.github.io/splatcore/)**: replay training from noise to the scene, orbit it, and compare the prediction with the ground truth.
+<br clear="both">
 
-- Hand-derived backward pass through alpha compositing, the 2D conic, the perspective Jacobian, the 3D covariance and the quaternion; every gradient matches central finite differences to about 3e-8 relative error
-- Tile-based rasterizer (16x16 tiles, depth-sorted, early termination) on a dynamic-scheduling thread pool: 14 ms per training step on 8 CPU threads, and 3.9x faster on 8 threads than on 1 for 100k Gaussians at 640x480
-- On 8 held-out cameras: 30.3 dB PSNR and 0.99% depth error (98.2% of pixels within 5%), with depth learned from color images alone. The ground truth is a procedural scene for now; a structure-from-motion front end for real photos and a Metal GPU port are next
-- WebGL2 viewer that uses the same projection math as the C++ rasterizer, deployed to GitHub Pages by CI
+### [llm-engine](https://github.com/Keen2640/llm-engine)
 
-<a href="https://keen2640.github.io/splatcore/"><img alt="splatcore viewer on a held-out camera: ground truth on the left, the model's prediction on the right, with the live PSNR and depth accuracy" src="https://raw.githubusercontent.com/Keen2640/splatcore/main/docs/heldout-compare.jpg" width="100%"></a>
+Runs a small open language model on the CPU in C++17 with no ML frameworks: file loading, tokenizer, matrix math, KV cache and text generation. On five test prompts, all 24 layers match a separate reference implementation and every generated token is the same.
 
-**Stack:** C++20, WebGL2, GitHub Actions &nbsp;·&nbsp; [Live demo](https://keen2640.github.io/splatcore/)
+I wrote AVX2 and NEON versions of the matrix code, then added 8-bit and 4-bit weights. The 8-bit version loses almost nothing in quality, while the 4-bit one is smaller but clearly worse. Next is a benchmark against llama.cpp.
 
-### [Low-Power Edge AI Acoustic Classifier](https://github.com/Keen2640/Low-Power-Edge-AI-Acoustic-Classifier)
+Qwen2.5-0.5B on one CPU thread (lower perplexity is better):
 
-A sound classifier that runs entirely on the device, with no network connection. I built the analog front-end that captures audio, the FFT pipeline that turns it into spectrograms, and the TinyML model that classifies them.
+- 32-bit: 1,885 MiB, 5.0 tokens/s, perplexity 37.2
+- 8-bit: 501 MiB, 12.3 tokens/s, perplexity 37.3
+- 4-bit: 265 MiB, 14.7 tokens/s, perplexity 44.4
 
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-    <img alt="Signal chain: microphone, analog front-end, ADC, FFT and DSP, TinyML model, prediction" src="assets/pipeline-light.svg" width="100%">
-  </picture>
+### Smaller projects
 
-- 79.4% test accuracy from a 15.15 KB CNN that fits an ESP32's 32 KB flash and 16 KB RAM budget
-- INT8 quantization cut model size 4x, and the input was shrunk 75% (64x64 to 32x32) before export as a C header
-
-**Stack:** Python, TensorFlow Lite, C, ESP32, DSP
-
-## Other work
-
-| Project | What it is |
-| --- | --- |
-| [llm-engine](https://github.com/Keen2640/llm-engine) | An LLM inference engine written from scratch in C++17, no ML frameworks: memory-mapped GGUF model loading with checks against corrupt files, a byte-level BPE tokenizer, and the Qwen2 transformer with a KV cache. Runs the real Qwen2.5-0.5B and matches an independent float64 reference layer by layer (worst relative error 2.9e-5 across all 24 layers on five prompts, every greedy token identical; tokenizer identical to Hugging Face's on 2,671 texts). An AVX2 matmul chosen at run time made decoding 3.4x faster and a 75-token prefill 16x faster; a NEON kernel does the same on ARM (6-10x faster than the plain loop on GitHub's ARM runner). 8- and 4-bit weights in llama.cpp's Q8_0 / Q4_0 formats (bit-exact with its quantizer) cut the weights from 1,885 to 501 / 265 MiB and made decoding 2.5x / 2.9x faster, at +0.3% / +19% perplexity on real text. CI builds and tests on x86 and ARM with GCC and Clang under AddressSanitizer and UBSan. Next: threads and benchmarks against llama.cpp |
-| [Surplus](https://github.com/Keen2640/surplus) | Liability-driven investing engine for a corporate pension plan on real Treasury and SSA data: a Nelson-Siegel-Svensson curve fit within 1.5bp, a STRIPS/bond/swap hedge at a 90% hedge ratio, and Hull-White stress tests over 10,000 rate paths (Python, SciPy, FastAPI) |
-| [AIOS](https://github.com/Keen2640/AIOS) | Agent runtime that turns plain-English requests into schema-validated actions; risky tools wait for a y/N confirmation and nothing runs through eval (Python, Gemini). [Try the replay](https://keen2640.github.io/#work) |
-| [jobfit](https://github.com/Keen2640/jobfit) | Job-posting classifier and resume ranker: 87% accuracy on 41K postings, served from a Dockerized FastAPI API (Python, PostgreSQL, XGBoost) |
-| [keen2640.github.io](https://github.com/Keen2640/Keen2640.github.io) | My website: an interactive basketball court you can play with your hand through the webcam (MediaPipe, in the browser), plus playable demos of splatcore, ember-gs and AIOS. CI runs accessibility and smoke tests on every PR (React, TypeScript, Canvas) |
+- [JobFit](https://github.com/Keen2640/jobfit) sorts LinkedIn job postings into 16 skill categories and matches a resume to postings. XGBoost reached 87% accuracy on 40,914 labelled postings, against 86% for logistic regression. Python and PostgreSQL.
+- [AIOS](https://github.com/Keen2640/AIOS) is a command-line assistant for the Mac. Gemini turns your request into an action, and anything risky shows you exactly what will run and waits for you to approve it. Python.
+- [Edge AI keyword spotter](https://github.com/Keen2640/Low-Power-Edge-AI-Acoustic-Classifier) recognizes spoken words, built for the ESP32 microcontroller. I did the machine learning on a team of three. The model gets 79% test accuracy and takes 15 KB of flash.
+- [Surplus](https://github.com/Keen2640/surplus) works out how a company pension plan should hedge against interest rates. It uses real Treasury and Social Security data with a made-up plan, and tests each strategy on 10,000 rate scenarios. Python.
 
 ## Skills
 
-**Languages:** Python, SQL, C/C++, Java, JavaScript/TypeScript  
-**Focus:** computer vision and object tracking, edge AI and TinyML, DSP, quantitative risk modeling, energy-market optimization, ML serving, LLM agents  
-**Tools:** PyTorch, YOLO, OpenCV, NumPy, SciPy, scikit-learn, XGBoost, FastAPI, Docker, PostgreSQL/PostGIS, AWS, Git, GitHub Actions
+- Languages: Python, SQL, TypeScript, JavaScript, C/C++, Java
+- Machine learning: PyTorch, TensorFlow and TFLite, scikit-learn, XGBoost, OpenCV
+- Everything else: FastAPI, React Native, Node.js, Firebase, PostgreSQL, Docker, AWS, Git, Linux
