@@ -42,11 +42,13 @@ Runs a small open language model on the CPU in C++17 with no ML frameworks: file
 
 I wrote AVX2 and NEON versions of the matrix code, then added 8-bit and 4-bit weights. The 8-bit version loses almost nothing in quality, while the 4-bit one is smaller but clearly worse. Next is a benchmark against llama.cpp.
 
-| Qwen2.5-0.5B, one CPU thread | Size | Tokens/s | Perplexity (lower is better) |
+Qwen2.5-0.5B on one CPU thread (lower perplexity is better):
+
+| Weights | Size | Tokens/s | Perplexity |
 | --- | --- | --- | --- |
-| 32-bit weights | 1,885 MiB | 5.0 | 37.2 |
-| 8-bit weights | 501 MiB | 12.3 | 37.3 |
-| 4-bit weights | 265 MiB | 14.7 | 44.4 |
+| 32-bit | 1,885 MiB | 5.0 | 37.2 |
+| 8-bit | 501 MiB | 12.3 | 37.3 |
+| 4-bit | 265 MiB | 14.7 | 44.4 |
 
 ### Smaller projects
 
